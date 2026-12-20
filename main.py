@@ -62,8 +62,8 @@ def rho(n):
             while k < r and g == 1:
                 ys = y
                 lim = r - k
-                if lim > 128:
-                    lim = 128
+                if lim > 256:
+                    lim = 256
                 for _ in range(lim):
                     y = (y * y + c) % n
                     d = x - y
@@ -121,6 +121,8 @@ def sigma(x):
                 return res
     if n == 1:
         return res
+    if is_prime(n):
+        return res * (n + 1)
     parts = []
     factor(n, parts)
     parts.sort()
