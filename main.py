@@ -141,7 +141,7 @@ def sigma(x):
 def main():
     indir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
     outdir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    name = os.listdir(indir)[0]
+    name = next(f for f in os.listdir(indir) if f.endswith(".in"))
     with open(os.path.join(indir, name), "r") as f:
         data = f.read().split()
     n = int(data[0])
@@ -154,7 +154,7 @@ def main():
             s = sigma(x)
             cache[x] = s
         lines.append(str(s))
-    with open(os.path.join(outdir, name[:-3] + ".out"), "w") as f:
+    with open(os.path.join(outdir, os.path.splitext(name)[0] + ".out"), "w") as f:
         f.write("\n".join(lines))
         f.write("\n")
 
